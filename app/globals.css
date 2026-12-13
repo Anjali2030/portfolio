@@ -1043,3 +1043,161 @@ ul {
   .reveal { transform: none }
   .btn::after { display: none }
 }
+
+/* Add to the end of globals.css */
+
+.about-side {
+  display: grid;
+  gap: 24px
+}
+
+.papers li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line)
+}
+
+.papers li:first-child {
+  border-top: 0;
+  padding-top: 0
+}
+
+.paper-type {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold)
+}
+
+.paper-title {
+  margin: 4px 0 2px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink)
+}
+
+.paper-venue {
+  margin: 0;
+  font-size: 15px;
+  color: var(--mute)
+}
+
+/* Add to the very end of globals.css (after the existing footer rules) */
+
+.footer-in {
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 44px
+}
+
+.fbrand p {
+  max-width: 36ch;
+  margin: 14px 0 18px
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px
+}
+
+.fmail {
+  display: block;
+  margin-top: 16px;
+  color: var(--gold-hi);
+  font-weight: 600;
+  word-break: break-all
+}
+
+.footer .fcol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px
+}
+
+.fcol h4 {
+  margin: 0 0 10px;
+  font-size: 15px
+}
+
+.fcol a {
+  width: fit-content;
+  padding: 5px 0;
+  color: var(--mute);
+  transition: color .2s, transform .2s
+}
+
+.fcol a:hover {
+  color: var(--gold-hi);
+  transform: translateX(4px)
+}
+
+.totop {
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
+  transition: border-color .2s, color .2s
+}
+
+.totop:hover {
+  border-color: var(--gold);
+  color: var(--gold-hi)
+}
+
+@media (max-width: 900px) {
+  .footer-in { grid-template-columns: 1fr 1fr }
+  .fbrand { grid-column: 1 / -1 }
+}
+
+@media (max-width: 520px) {
+  .footer-in { grid-template-columns: 1fr }
+}
+/* Add to the very end of globals.css */
+
+.nav .socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px
+}
+
+.nav .socials a.sbtn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--mute);
+  font: 700 12px var(--font-display, system-ui), sans-serif;
+  transition: color .2s, border-color .2s, transform .2s
+}
+
+.nav .socials a.sbtn:hover {
+  color: var(--gold-hi);
+  border-color: var(--gold);
+  transform: translateY(-2px)
+}
+
+.nav .socials a.sbtn::after {
+  display: none
+}
+
+/* On mid-size desktops the bar is already full, so these live in the footer */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .nav .socials { display: none }
+}
+
+/* In the mobile menu they sit in a row at the bottom */
+@media (max-width: 900px) {
+  .nav .socials {
+    margin-left: 0;
+    padding-top: 18px
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { socials } from "@/lib/socials";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -119,6 +120,24 @@ export default function Header() {
           >
             Resume
           </a>
+
+          {socials.length > 0 && (
+            <div className="socials" aria-label="Profiles">
+              {socials.map((s) => (
+                <a
+                  key={s.label}
+                  className="sbtn"
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${s.label} (opens in a new tab)`}
+                  title={s.label}
+                >
+                  {s.short}
+                </a>
+              ))}
+            </div>
+          )}
         </nav>
 
         <ThemeToggle />

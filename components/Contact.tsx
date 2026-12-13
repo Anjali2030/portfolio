@@ -8,7 +8,7 @@ export default function Contact() {
         <h2>Let’s work together</h2>
         <div className="contact" style={{ gridTemplateColumns: "minmax(0, 720px)", justifyContent: "center" }}>
           <div className="panel">
-            <h3>Get in touch</h3>
+            <h3> Get in touch</h3>
             <p>Have a project, an internship or a job in mind? Email or call me and I’ll reply soon.</p>
             <ul className="info">
               <li><span>Email</span><a href={`mailto:${profile.email}`}>{profile.email}</a></li>

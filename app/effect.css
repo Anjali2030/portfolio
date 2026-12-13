@@ -1,47 +1,170 @@
 /* ===== glowing cursor ===== */
-.cursor { position: fixed; top: 0; left: 0; z-index: 999; pointer-events: none; opacity: 0; transition: opacity .25s }
-.cursor i { position: absolute; border-radius: 50%; translate: -50% -50%; transition: width .25s, height .25s, background .25s }
-.has-cursor .cursor { opacity: 1 }
-.cursor-dot i { width: 8px; height: 8px; background: #ffe9a3; box-shadow: 0 0 10px 3px rgba(255, 214, 102, .9), 0 0 24px 8px rgba(212, 175, 55, .5) }
-.cursor-ring i { width: 38px; height: 38px; border: 1.5px solid rgba(255, 233, 163, .7); box-shadow: 0 0 14px rgba(212, 175, 55, .55), inset 0 0 10px rgba(212, 175, 55, .35) }
-.cursor-glow { z-index: 40; mix-blend-mode: screen }
-.cursor-glow i { width: 420px; height: 420px; background: radial-gradient(circle, rgba(212, 175, 55, .16), transparent 65%) }
-.cursor-hover .cursor-ring i { width: 66px; height: 66px; background: rgba(212, 175, 55, .14) }
-.cursor-down .cursor-ring i { width: 24px; height: 24px }
-.cursor-text .cursor-dot, .cursor-text .cursor-ring { opacity: 0 }
-html.has-cursor, html.has-cursor * { cursor: none !important }
-html.has-cursor input, html.has-cursor textarea { cursor: text !important }
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s
+}
+
+.cursor i {
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+  transition: width .25s, height .25s, background .25s
+}
+
+.has-cursor .cursor {
+  opacity: 1
+}
+
+.cursor-dot i {
+  width: 8px;
+  height: 8px;
+  background: #ffe9a3;
+  box-shadow: 0 0 10px 3px rgba(255, 214, 102, .9), 0 0 24px 8px rgba(212, 175, 55, .5)
+}
+
+.cursor-ring i {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid rgba(255, 233, 163, .7);
+  box-shadow: 0 0 14px rgba(212, 175, 55, .55), inset 0 0 10px rgba(212, 175, 55, .35)
+}
+
+.cursor-glow {
+  z-index: 40;
+  mix-blend-mode: screen
+}
+
+.cursor-glow i {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(212, 175, 55, .16), transparent 65%)
+}
+
+.cursor-hover .cursor-ring i {
+  width: 66px;
+  height: 66px;
+  background: rgba(212, 175, 55, .14)
+}
+
+.cursor-down .cursor-ring i {
+  width: 24px;
+  height: 24px
+}
+
+.cursor-text .cursor-dot,
+.cursor-text .cursor-ring {
+  opacity: 0
+}
+
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important
+}
+
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text !important
+}
 
 /* ===== scroll animations ===== */
-.reveal { transition: opacity .9s, transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s }
-.reveal:not(.in) { filter: blur(8px) }
+.reveal {
+  transition: opacity .9s, transform .9s cubic-bezier(.2, .8, .2, 1), filter .9s
+}
+
+.reveal:not(.in) {
+  filter: blur(8px)
+}
 
 /* project cards swing in from both sides */
-.grid2 > .reveal:not(.in):nth-child(odd) { transform: perspective(1000px) translateX(-90px) rotateY(18deg) }
-.grid2 > .reveal:not(.in):nth-child(even) { transform: perspective(1000px) translateX(90px) rotateY(-18deg) }
+.grid2>.reveal:not(.in):nth-child(odd) {
+  transform: perspective(1000px) translateX(-90px) rotateY(18deg)
+}
+
+.grid2>.reveal:not(.in):nth-child(even) {
+  transform: perspective(1000px) translateX(90px) rotateY(-18deg)
+}
 
 /* skill cards flip up */
-.grid3 > .reveal:not(.in) { transform: perspective(900px) translateY(60px) rotateX(-35deg) scale(.92) }
+.grid3>.reveal:not(.in) {
+  transform: perspective(900px) translateY(60px) rotateX(-35deg) scale(.92)
+}
 
 /* timeline slides in from the left */
-.timeline > .reveal:not(.in) { transform: translateX(-60px) }
+.timeline>.reveal:not(.in) {
+  transform: translateX(-60px)
+}
 
 /* heading line draws itself */
-.section h2::after { transform-origin: left; transition: transform 1.2s .3s }
-.reveal:not(.in) h2::after { transform: scaleX(0) }
+.section h2::after {
+  transform-origin: left;
+  transition: transform 1.2s .3s
+}
+
+.reveal:not(.in) h2::after {
+  transform: scaleX(0)
+}
 
 /* tags and certificates pop in one by one */
-.reveal.in .tags li, .reveal.in .certs li, .reveal.in .chips a { animation: pop .5s backwards }
-.reveal:not(.in) .tags li, .reveal:not(.in) .certs li, .reveal:not(.in) .chips a { opacity: 0 }
-.tags li:nth-child(2), .certs li:nth-child(2), .chips a:nth-child(2) { animation-delay: .08s !important }
-.tags li:nth-child(3), .certs li:nth-child(3), .chips a:nth-child(3) { animation-delay: .16s !important }
-.tags li:nth-child(4), .certs li:nth-child(4), .chips a:nth-child(4) { animation-delay: .24s !important }
-.tags li:nth-child(5), .certs li:nth-child(5), .chips a:nth-child(5) { animation-delay: .32s !important }
-.tags li:nth-child(n+6), .certs li:nth-child(n+6), .chips a:nth-child(n+6) { animation-delay: .4s !important }
-@keyframes pop { from { opacity: 0; scale: .6; translate: 0 14px } }
+.reveal.in .tags li,
+.reveal.in .certs li,
+.reveal.in .chips a {
+  animation: pop .5s backwards
+}
+
+.reveal:not(.in) .tags li,
+.reveal:not(.in) .certs li,
+.reveal:not(.in) .chips a {
+  opacity: 0
+}
+
+.tags li:nth-child(2),
+.certs li:nth-child(2),
+.chips a:nth-child(2) {
+  animation-delay: .08s !important
+}
+
+.tags li:nth-child(3),
+.certs li:nth-child(3),
+.chips a:nth-child(3) {
+  animation-delay: .16s !important
+}
+
+.tags li:nth-child(4),
+.certs li:nth-child(4),
+.chips a:nth-child(4) {
+  animation-delay: .24s !important
+}
+
+.tags li:nth-child(5),
+.certs li:nth-child(5),
+.chips a:nth-child(5) {
+  animation-delay: .32s !important
+}
+
+.tags li:nth-child(n+6),
+.certs li:nth-child(n+6),
+.chips a:nth-child(n+6) {
+  animation-delay: .4s !important
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: .6;
+    translate: 0 14px
+  }
+}
 
 /* gold timeline line fills as you scroll */
-.timeline { position: relative }
+.timeline {
+  position: relative
+}
+
 .timeline::before {
   content: "";
   position: absolute;
@@ -57,14 +180,93 @@ html.has-cursor input, html.has-cursor textarea { cursor: text !important }
 
 /* phones: move up only, so nothing goes off screen */
 @media (max-width: 900px) {
-  .grid2 > .reveal:not(.in):nth-child(n), .timeline > .reveal:not(.in) { transform: translateY(40px) }
+
+  .grid2>.reveal:not(.in):nth-child(n),
+  .timeline>.reveal:not(.in) {
+    transform: translateY(40px)
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal:not(.in) { filter: none; transform: none !important }
-  .reveal:not(.in) h2::after { transform: none }
-  .reveal:not(.in) .tags li, .reveal:not(.in) .certs li, .reveal:not(.in) .chips a { opacity: 1 }
+  .reveal:not(.in) {
+    filter: none;
+    transform: none !important
+  }
+
+  .reveal:not(.in) h2::after {
+    transform: none
+  }
+
+  .reveal:not(.in) .tags li,
+  .reveal:not(.in) .certs li,
+  .reveal:not(.in) .chips a {
+    opacity: 1
+  }
 }
 
 /* stop the 3D pieces causing sideways scroll on phones */
-html, body { overflow-x: clip }
+html,
+body {
+  overflow-x: clip
+}
+
+/* ===== your photo in the hero circle ===== */
+.has-photo .coin {
+  width: 72%;
+  padding: 7px;
+  background: var(--foil);
+  box-shadow: 0 0 0 1px var(--gold-lo), 0 0 45px rgba(212, 175, 55, .45);
+  animation-name: turn-photo
+}
+
+.has-photo .coin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  background: radial-gradient(circle at 50% 30%, #4a3a14, #0b0a07 75%)
+}
+
+.has-photo .coin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 245, 205, .4) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  animation: glint 5s ease-in-out infinite
+}
+
+.has-photo .ring {
+  translate: 0 30%
+}
+
+@keyframes turn-photo {
+
+  0%,
+  100% {
+    transform: translateZ(30px) rotateY(-10deg)
+  }
+
+  50% {
+    transform: translateZ(30px) rotateY(10deg)
+  }
+}
+
+@keyframes glint {
+
+  0%,
+  55% {
+    background-position: 160% 0
+  }
+
+  100% {
+    background-position: -60% 0
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-photo .coin::after {
+    display: none
+  }
+}

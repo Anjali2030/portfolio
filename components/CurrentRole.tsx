@@ -1,11 +1,8 @@
 import { experience } from "@/lib/data";
 import Reveal from "./Reveal";
-
 const tech = ["PHP", "Python", "Django", "React", "JavaScript", "MySQL", "Bootstrap"];
-
 export default function CurrentRole() {
   const job = experience[0]; // your current job is the first entry in lib/data.ts
-
   return (
     <section id="current" className="section wrap">
       <Reveal>
@@ -23,3 +20,4 @@ export default function CurrentRole() {
     </section>
   );
 }
+

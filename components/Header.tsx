@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "#about", label: "About" },
@@ -45,6 +46,7 @@ export default function Header() {
           ))}
           <a className="btn small" href="/Anjali_Pawar_Resume.pdf" download>Resume</a>
         </nav>
+        <ThemeToggle />
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           <i /><i /><i />
         </button>

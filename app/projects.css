@@ -1,0 +1,60 @@
+/* ===== detailed project cards ===== */
+.project.detailed { display: flex; flex-direction: column }
+.project.detailed .cover { flex: none }
+.detailed .project-body { display: flex; flex-direction: column; flex: 1 }
+.detailed .project-body .my-role { margin-bottom: 10px; color: var(--gold-hi); font-size: 15px }
+.features { margin-bottom: 18px }
+.features li { position: relative; padding: 3px 0 3px 22px; font-size: 15px }
+.features li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 11px; top: 7px }
+.project-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 22px }
+.project-actions .visit { margin: 0 }
+
+/* ===== case study window ===== */
+.case {
+  width: min(780px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 30px 90px -20px rgba(0, 0, 0, .7), 0 0 50px -20px rgba(212, 175, 55, .6)
+}
+.case[open] { animation: case-in .45s cubic-bezier(.2, .8, .2, 1) }
+.case::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(8px) }
+@keyframes case-in { from { opacity: 0; transform: perspective(900px) translateY(40px) rotateX(10deg) scale(.95) } }
+html:has(.case[open]) { overflow: hidden }
+
+.case-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 2;
+  margin: 12px 12px -54px 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--foil);
+  color: #171003;
+  font: 700 24px/1 system-ui, sans-serif;
+  cursor: pointer
+}
+.case-img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: top; background: #0b0a07 }
+.case-body { padding: 28px clamp(20px, 5vw, 42px) 36px }
+.case-body .case-kind { margin: 0 0 6px; color: var(--gold-hi); font-size: 15px }
+.case-body h2 { font-size: clamp(28px, 4vw, 40px) }
+.case-body section { margin: 28px 0 }
+.case-body h4 { margin: 0 0 10px; font: 700 18px var(--font-display, system-ui), sans-serif; color: var(--gold-hi) }
+.case-body section p { margin: 0; color: var(--mute) }
+.case-list { list-style: disc; padding-left: 20px; color: var(--mute) }
+.case-flow { list-style: none; margin: 0; padding: 0 }
+.case-flow li { position: relative; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface2); font-size: 15px; text-align: center }
+.case-flow li + li { margin-top: 28px }
+.case-flow li + li::before { content: "↓"; position: absolute; left: 50%; top: -28px; translate: -50% 0; color: var(--gold) }
+
+/* normal pointer inside the window (the gold cursor cannot draw above it) */
+html.has-cursor .case, html.has-cursor .case * { cursor: auto !important }
+html.has-cursor .case :is(a, button) { cursor: pointer !important }

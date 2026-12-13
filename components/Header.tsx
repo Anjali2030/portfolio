@@ -1,5 +1,7 @@
 "use client";
+
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -7,10 +9,14 @@ const links = [
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
+  { href: "/research", label: "Research", page: true },
   { href: "#contact", label: "Contact" },
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -19,39 +25,120 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+
+      // Section tracking and progress bar only apply on the homepage
+      if (!isHome) return;
+
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+
       setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+
       let current = "";
-      for (const l of links) {
-        const el = document.querySelector(l.href);
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = l.href;
+
+      for (const link of links) {
+        if (link.page) continue;
+
+        const element = document.querySelector(link.href);
+
+        if (
+          element &&
+          element.getBoundingClientRect().top < window.innerHeight * 0.4
+        ) {
+          current = link.href;
+        }
       }
+
       setActive(current);
     };
-    onScroll();
+
+    // Run once after mount, in a callback instead of synchronously
+    // inside the effect body (this satisfies react-hooks/set-state-in-effect)
+    const frame = requestAnimationFrame(onScroll);
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [isHome]);
+
+  // Derived values: off the homepage there is no active section or progress
+  const shownActive = isHome ? active : "";
+  const shownProgress = isHome ? progress : 0;
+
+  const closeMenu = () => setOpen(false);
 
   return (
     <header className={`header ${scrolled || open ? "scrolled" : ""}`}>
       <div className="wrap header-in">
-        <a href="#top" className="brand" aria-label="Anjali Pawar, home">
+
+        <a
+          href={isHome ? "#top" : "/"}
+          className="brand"
+          aria-label="Anjali Pawar, home"
+          onClick={closeMenu}
+        >
           <b>AP</b>
           <span>Anjali Pawar</span>
         </a>
-        <nav className={`nav ${open ? "open" : ""}`} aria-label="Main">
-          {links.map((l) => (
-            <a key={l.href} href={l.href} className={active === l.href ? "active" : ""} onClick={() => setOpen(false)}>{l.label}</a>
-          ))}
-          <a className="btn small" href="/Anjali_Pawar_Resume.pdf" download>Resume</a>
+
+        <nav
+          className={`nav ${open ? "open" : ""}`}
+          aria-label="Main"
+        >
+          {links.map((link) => {
+            const finalHref = link.page
+              ? link.href
+              : isHome
+                ? link.href
+                : `/${link.href}`;
+
+            const isActive = link.page
+              ? pathname === link.href
+              : isHome && shownActive === link.href;
+
+            return (
+              <a
+                key={link.href}
+                href={finalHref}
+                className={isActive ? "active" : ""}
+                onClick={closeMenu}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+
+          <a
+            className="btn small"
+            href="/Anjali_Pawar_Resume.pdf"
+            download
+            onClick={closeMenu}
+          >
+            Resume
+          </a>
         </nav>
+
         <ThemeToggle />
-        <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <i /><i /><i />
+
+        <button
+          className="burger"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <i />
+          <i />
+          <i />
         </button>
       </div>
-      <div className="progress" style={{ transform: `scaleX(${progress})` }} />
+
+      <div
+        className="progress"
+        style={{ transform: `scaleX(${shownProgress})` }}
+      />
     </header>
   );
 }

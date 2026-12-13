@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import Effects from "@/components/Effects";
 import { profile } from "@/lib/data";
 
+
 // Applies the saved theme before the page is drawn, so there is no dark flash.
 const themeScript = `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}`;
 
